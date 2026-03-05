@@ -716,7 +716,7 @@ static func _add_locations(world: WorldData) -> void:
 			  "data": {"items": ["potion_healing", "torch", "dagger"]}},
 			 {"grid_pos": Vector2i(7, 2), "type": GameEnums.MapEventType.TRAP,
 			  "data": {"type": "pressure_plate", "damage": "2d4", "damage_type": "Piercing",
-			           "description": "Ukryta płyta naciskowa uruchamia salwę bełtów."}}]),
+					   "description": "Ukryta płyta naciskowa uruchamia salwę bełtów."}}]),
 
 		_loc("undermountain_level2", "Undermountain – Poziom 2", "Labirynt Halastera",
 			"Drugi poziom słynący z dezorientujących korytarzy. Halaster zbudował go tak, " \
@@ -731,7 +731,7 @@ static func _add_locations(world: WorldData) -> void:
 			  "data": {"destination": "undermountain_level3"}},
 			 {"grid_pos": Vector2i(4, 5), "type": GameEnums.MapEventType.CHEST,
 			  "data": {"items": ["potion_healing_greater", "scroll_magic_missile",
-			                     "chain_shirt"]}},
+								 "chain_shirt"]}},
 			 {"grid_pos": Vector2i(6, 3), "type": GameEnums.MapEventType.SHRINE,
 			  "data": {"deity": "Tempus", "effect": "Tymczasowy +1 do ataków przez 10 minut"}}]),
 
@@ -746,8 +746,8 @@ static func _add_locations(world: WorldData) -> void:
 			  "data": {"destination": "undermountain_level2"}},
 			 {"grid_pos": Vector2i(7, 7), "type": GameEnums.MapEventType.PORTAL,
 			  "data": {"destination": "undermountain_halaster_lair",
-			           "requires_key": "undermountain_key",
-			           "label": "Magiczna brama z runami Halastera"}},
+					   "requires_key": "undermountain_key",
+					   "label": "Magiczna brama z runami Halastera"}},
 			 {"grid_pos": Vector2i(3, 6), "type": GameEnums.MapEventType.ITEM_PICKUP,
 			  "data": {"item_id": "halaster_tome"}},
 			 {"grid_pos": Vector2i(5, 4), "type": GameEnums.MapEventType.CHEST,
@@ -767,7 +767,7 @@ static func _add_locations(world: WorldData) -> void:
 			  "data": {"npc_id": "halaster_blackcloak"}},
 			 {"grid_pos": Vector2i(8, 8), "type": GameEnums.MapEventType.CHEST,
 			  "data": {"items": ["blackrazor", "flame_tongue", "potion_healing_superior",
-			                     "adamantine_armor"]}}]),
+								 "adamantine_armor"]}}]),
 
 		# ── NEVERWINTER ───────────────────────────────────────────────
 		_loc("neverwinter", "Neverwinter", "Miasto Zręcznych Rąk",
@@ -827,7 +827,7 @@ static func _add_locations(world: WorldData) -> void:
 			  "data": {"item_id": "bhaal_relic"}},
 			 {"grid_pos": Vector2i(4, 4), "type": GameEnums.MapEventType.TRIGGER,
 			  "data": {"event": "cult_ambush",
-			           "description": "Kult Bhaala atakuje każdego kto tu wchodzi"}}]),
+					   "description": "Kult Bhaala atakuje każdego kto tu wchodzi"}}]),
 	]
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -1241,7 +1241,7 @@ static func _quest(id: String, title: String, desc: String,
 	q.description = desc
 	q.quest_type = qtype
 	q.quest_giver_id = giver_id
-	q.objectives = objectives
+	q.objectives.assign(objectives)
 	q.reward_xp = xp
 	q.reward_gold = gold
 	q.faction = faction
