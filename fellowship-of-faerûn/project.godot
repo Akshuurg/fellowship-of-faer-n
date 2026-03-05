@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Fellowship of Faerûn"
-run/main_scene="uid://cw2f8631ws28o"
+run/main_scene="uid://cqpjcrcf1pf4o"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://Game/Global.gd"
 
 [navigation]
 
@@ -22,10 +26,6 @@ config/icon="res://icon.svg"
 [physics]
 
 3d/physics_engine="Jolt Physics"
-
-[autoload]
-
-Global="*res://Game/Global.gd"
 
 [rendering]
 
